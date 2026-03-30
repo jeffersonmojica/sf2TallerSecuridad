@@ -1,0 +1,19 @@
+{
+  "name": "secure-auth-system",
+  "version": "1.0.0",
+  "description": "Sistema de Autenticación Segura con 2FA",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "dev": "concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND\" --prefix-colors \"magenta,cyan\" \"npm run dev --prefix backend\" \"npm start --prefix frontend\"",
+    "start": "concurrently --kill-others-on-fail --names \"BACKEND,FRONTEND\" --prefix-colors \"magenta,cyan\" \"npm start --prefix backend\" \"npm start --prefix frontend\"",
+    "setup": "npm install && npm run install:all",
+    "db:init": "node database/init.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "mongoose": "^9.3.3"
+  }
+}
